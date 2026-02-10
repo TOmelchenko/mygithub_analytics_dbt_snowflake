@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  dbt:
+    build: .
+    volumes:
+      - .:/dbt
+      - ~/.dbt:/root/.dbt
+    working_dir: /dbt
+    environment:
+      - DBT_PROFILES_DIR=/root/.dbt
+    stdin_open: true
+    tty: true
